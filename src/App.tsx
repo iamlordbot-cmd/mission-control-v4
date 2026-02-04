@@ -3,6 +3,7 @@ import clsx from 'clsx'
 import {
   Activity,
   GitBranch,
+  KeyRound,
   LogOut,
   Moon,
   Sun,
@@ -14,6 +15,7 @@ import {
   crons,
   missingTools,
   projects,
+  security,
   skills,
   subAgents,
   systemHealth,
@@ -300,6 +302,90 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 <span className="text-sm">{theme}</span>
                 <ThemeToggle theme={theme} setTheme={setTheme} />
               </div>
+            </Card>
+          </Column>
+        </div>
+
+        <div className="lg:col-span-12">
+          <Column title="Sécurité (CRITIQUE)" icon={<KeyRound size={16} />}>
+            <Card>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="text-xs text-muted/70">Score de sécurité global</div>
+                  <div className="mt-1 text-3xl font-semibold">{security.score}</div>
+                </div>
+                <Tag tone={security.score >= 85 ? 'good' : security.score >= 70 ? 'warn' : 'bad'}>
+                  {security.score >= 85 ? 'STRONG' : security.score >= 70 ? 'WATCH' : 'RISK'}
+                </Tag>
+              </div>
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-fg/10">
+                <div
+                  className={clsx(
+                    'h-full rounded-full',
+                    security.score >= 85 ? 'bg-good' : security.score >= 70 ? 'bg-warn' : 'bg-bad'
+                  )}
+                  style={{ width: `${security.score}%` }}
+                />
+              </div>
+            </Card>
+
+            <Card>
+              <div className="text-xs text-muted/70">Alertes de sécurité</div>
+              <div className="mt-3 grid gap-2 md:grid-cols-2">
+                {security.alerts.map((a) => (
+                  <div key={a.title} className="rounded-2xl border border-border/10 bg-white/40 px-3 py-3 dark:bg-black/10">
+                    <div className="flex items-center justify-between">
+                      <div className="text-sm font-semibold">{a.title}</div>
+                      <Tag tone={a.severity === 'high' ? 'bad' : a.severity === 'med' ? 'warn' : 'neutral'}>
+                        {a.severity}
+                      </Tag>
+                    </div>
+                    <div className="mt-1 text-xs text-muted/70">{a.note}</div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            <Card>
+              <div className="text-xs text-muted/70">Status des clés API</div>
+              <div className="mt-3 grid gap-2 md:grid-cols-2">
+                {security.apiKeys.map((k) => (
+                  <div key={k.name} className="rounded-2xl border border-border/10 bg-white/40 px-3 py-3 dark:bg-black/10">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="text-sm font-semibold">{k.name}</div>
+                        <div className="mt-1 text-xs text-muted/70">{k.note}</div>
+                      </div>
+                      <Tag tone={k.status === 'ok' ? 'good' : k.status === 'warn' ? 'warn' : 'bad'}>
+                        {k.status}
+                      </Tag>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            <Card>
+              <div className="text-xs text-muted/70">Derniers accès / tentatives</div>
+              <div className="mt-3 space-y-2">
+                {security.access.map((x) => (
+                  <div key={`${x.when}-${x.ip}-${x.action}`} className="flex items-center justify-between text-sm">
+                    <span className="text-muted/70">{x.when} • {x.ip}</span>
+                    <span className={clsx('font-semibold', x.result === 'success' ? 'text-good' : 'text-bad')}>
+                      {x.action}:{x.result}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            <Card>
+              <div className="text-xs text-muted/70">Recommandations</div>
+              <ul className="mt-3 space-y-1 text-sm text-muted/70">
+                {security.recommendations.map((r) => (
+                  <li key={r}>• {r}</li>
+                ))}
+              </ul>
             </Card>
           </Column>
         </div>
