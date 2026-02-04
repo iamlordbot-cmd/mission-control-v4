@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --fg: 10 10 12;
+  --muted: 10 10 12;
+  --card: 248 250 252;
+  --border: 10 10 12;
+  --accent: 244 63 94;  /* rose */
+  --accent2: 99 102 241; /* indigo */
+  --good: 16 185 129;
+  --warn: 245 158 11;
+  --bad: 239 68 68;
+}
+
+.dark {
+  --bg: 9 10 15;
+  --fg: 245 245 255;
+  --muted: 245 245 255;
+  --card: 16 18 30;
+  --border: 245 245 255;
+  --accent: 244 63 94;
+  --accent2: 34 211 238;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 520px at 0% 0%, rgb(var(--accent) / 0.10), transparent 60%),
+    radial-gradient(1000px 560px at 100% 10%, rgb(var(--accent2) / 0.10), transparent 62%),
+    linear-gradient(180deg, rgb(var(--bg)), rgb(var(--bg)));
+  color: rgb(var(--fg));
+}
+
+.kanban-card {
+  box-shadow: 0 0 0 1px rgb(var(--border) / 0.08), 0 18px 70px rgb(0 0 0 / 0.18);
+}
+
+.tag {
+  @apply inline-flex items-center rounded-full border border-border/10 bg-card/70 px-2.5 py-1 text-[11px];
+}
